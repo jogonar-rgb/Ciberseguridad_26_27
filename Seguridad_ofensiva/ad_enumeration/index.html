@@ -11,6 +11,8 @@
         <link rel="canonical" href="https://jogonar-rgb.github.io/Ciberseguridad_26_27/Seguridad_ofensiva/ad_enumeration/">
       
       
+        <link rel="prev" href="../privesc/">
+      
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -18,7 +20,7 @@
     
     
       
-        <title>Ad enumeration - Seguridad en sistemas del curso de especialista en ciberseguridad</title>
+        <title>Enumeración en entornos AD (Active Directory) - Seguridad en sistemas del curso de especialista en ciberseguridad</title>
       
     
     
@@ -106,7 +108,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Ad enumeration
+              Enumeración en entornos AD (Active Directory)
             
           </span>
         </div>
@@ -244,10 +246,12 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../" class="md-tabs__link">
           
   
@@ -513,6 +517,8 @@
       
   
   
+    
+  
   
   
     
@@ -540,20 +546,23 @@
       
         
       
+        
+      
     
     
     
       
+        
+        
+      
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -570,13 +579,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             Seguridad ofensiva
@@ -792,6 +801,130 @@
 
               
             
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Enumeración en entornos AD (Active Directory)
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Enumeración en entornos AD (Active Directory)
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion-a-la-fase-de-enumeracion-en-un-pentesting-de-active-directory-ad" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introducción a la Fase de Enumeración en un Pentesting de Active Directory (AD)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-es-la-enumeracion-en-active-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Qué es la enumeración en Active Directory?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objetivos-de-la-enumeracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objetivos de la enumeración
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#herramientas-y-metodos-de-enumeracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Herramientas y métodos de enumeración
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#informacion-critica-a-recopilar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Información crítica a recopilar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riesgos-comunes-durante-la-enumeracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Riesgos Comunes Durante la Enumeración
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conclusión
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -815,7 +948,7 @@
 
 
 
-  <h1>Ad enumeration</h1>
+  <h1>Enumeración en entornos AD (Active Directory)</h1>
 
 <h2 id="introduccion-a-la-fase-de-enumeracion-en-un-pentesting-de-active-directory-ad">Introducción a la Fase de Enumeración en un Pentesting de Active Directory (AD)</h2>
 <p>La enumeración es una de las fases más críticas en un pentesting en entornos Active Directory, ya que permite al atacante (o auditor de seguridad) recopilar información clave sobre el dominio y sus componentes. </p>
@@ -927,17 +1060,6 @@ Cuando un cliente necesita acceder a un servicio, utiliza el SPN para solicitar 
 <p>▪ Permite identificar usuarios, grupos, equipos, relaciones de confianza, GPOs y otros objetos relevantes del dominio.</p>
 <p>▪ Facilita la obtención de una visión global del entorno antes de realizar actividades de análisis de seguridad o auditoría.</p>
 <p>▪ Resulta especialmente útil en entornos formativos para comprender la fase de reconocimiento y correlacionar la información obtenida con herramientas como BloodHound.</p>
-<div class="admonition note">
-<p class="admonition-title">Práctica propuesta</p>
-<p>Utilizar ARES para realizar una enumeración completa de un dominio de laboratorio e identificar:</p>
-<ul>
-<li>Usuarios y grupos privilegiados.</li>
-<li>Equipos unidos al dominio.</li>
-<li>Relaciones de confianza existentes.</li>
-<li>GPOs relevantes para la seguridad.</li>
-<li>Posibles vectores de escalada de privilegios.</li>
-</ul>
-</div>
 </li>
 </ul>
 </li>
@@ -1030,6 +1152,17 @@ Cuando un cliente necesita acceder a un servicio, utiliza el SPN para solicitar 
 </ol>
 <h2 id="conclusion">Conclusión</h2>
 <p>La fase de enumeración en un pentesting de Active Directory es fundamental para mapear el entorno y descubrir posibles rutas de ataque. Un enfoque metódico, combinado con herramientas potentes como BloodHound y PowerView, permite maximizar la recolección de información mientras se minimiza el riesgo de detección.</p>
+<!--
+        !!! note "Práctica propuesta"
+
+            Utilizar ARES para realizar una enumeración completa de un dominio de laboratorio e identificar:
+
+            - Usuarios y grupos privilegiados.
+            - Equipos unidos al dominio.
+            - Relaciones de confianza existentes.
+            - GPOs relevantes para la seguridad.
+            - Posibles vectores de escalada de privilegios.
+-->
 
 
 
@@ -1062,6 +1195,28 @@ Cuando un cliente necesita acceder a un servicio, utiliza el SPN para solicitar 
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../privesc/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Escalada de privilegios">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Escalada de privilegios
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
     
   
   <div class="md-footer-meta md-typeset">
