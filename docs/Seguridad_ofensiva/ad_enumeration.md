@@ -111,16 +111,6 @@ Estos datos se obtienen utilizando protocolos y servicios estándar de Windows (
 
         ▪ Resulta especialmente útil en entornos formativos para comprender la fase de reconocimiento y correlacionar la información obtenida con herramientas como BloodHound.
 
-        !!! note "Práctica propuesta"
-
-            Utilizar ARES para realizar una enumeración completa de un dominio de laboratorio e identificar:
-    
-            - Usuarios y grupos privilegiados.
-            - Equipos unidos al dominio.
-            - Relaciones de confianza existentes.
-            - GPOs relevantes para la seguridad.
-            - Posibles vectores de escalada de privilegios.
-    
   
  1. <u>Enumeración Anónima:</u>
      + En configuraciones incorrectas, es posible obtener información sin autenticación. 
@@ -185,3 +175,16 @@ Estos datos se obtienen utilizando protocolos y servicios estándar de Windows (
 ## Conclusión
 
 La fase de enumeración en un pentesting de Active Directory es fundamental para mapear el entorno y descubrir posibles rutas de ataque. Un enfoque metódico, combinado con herramientas potentes como BloodHound y PowerView, permite maximizar la recolección de información mientras se minimiza el riesgo de detección.
+
+
+<!--
+        !!! note "Práctica propuesta"
+
+            Utilizar ARES para realizar una enumeración completa de un dominio de laboratorio e identificar:
+    
+            - Usuarios y grupos privilegiados.
+            - Equipos unidos al dominio.
+            - Relaciones de confianza existentes.
+            - GPOs relevantes para la seguridad.
+            - Posibles vectores de escalada de privilegios.
+-->

@@ -70,7 +70,7 @@ nav:
     - Ejercicio práctico - Explotación de EternalBlue: Seguridad_ofensiva/EternalBlue.md
     - Shells: Seguridad_ofensiva/rev_shell.md
     - Escalada de privilegios: Seguridad_ofensiva/privesc.md
-    #- Enumeración en entornos AD (Active Directory): Seguridad_ofensiva/ad_enumeration.md
+    - Enumeración en entornos AD (Active Directory): Seguridad_ofensiva/ad_enumeration.md
     #- Gestión y almacenamiento de credenciales en Windows: Seguridad_ofensiva/passw_manag.md
     #- Spoofing & phising: Seguridad_ofensiva/phising.md    
     #- Ataques en entornos Active Directory: Seguridad_ofensiva/HackingAD1.md
