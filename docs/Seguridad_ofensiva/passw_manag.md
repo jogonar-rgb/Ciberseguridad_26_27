@@ -1,18 +1,18 @@
 ---
 title: Teoría básica gestión contraseñas en Windows
 
-description: Credenciales, passwords, contraseñas, windows, SAM, LSA, LSASS, NTLM, hash, NTDS. Apuntes, teoría, prácticas, ejercicio del curso de especialización de ciberseguridad. IES severo ochoa Elche. Hacking ético. incidentes de seguridad, puesta en producción segura.
+description: Credenciales, passwords, contraseñas, Windows, SAM, LSA, LSASS, NTLM, hash, NTDS. Apuntes, teoría, prácticas, ejercicio del curso de especialización de ciberseguridad. IES Severo Ochoa Elche. Hacking ético, incidentes de seguridad, puesta en producción segura.
 ---
 
 ## Credenciales en Windows
 
-El sistema operativo Windows tiene muchos lugares diferentes donde almacena o *cachea* sus credenciales. A continuación se nombran algunos de los tipos de credenciales de Windows que almacena y las ubicaciones donde se pueden encontrar estas credenciales:
+El sistema operativo Windows dispone de diferentes ubicaciones en las que almacena o mantiene en caché las credenciales. A continuación se nombran algunos de los tipos de credenciales de Windows que almacena y las ubicaciones donde se pueden encontrar estas credenciales:
 
 + **Base de datos del administrador de cuentas de seguridad (SAM).**
   
     La base de datos SAM es un archivo que está presente en ^^todos^^ los sistemas Windows en la ubicación `C:\Windows\System32\config\SAM`
     
-    Este archivo contiene todas las cuentas locales creadas, así como todas las cuentas locales integradas que se encuentran en un sistema operativo Windows (XP, Vista, Win7, 8.1, 10 y 11). Las contraseñas se almacenan aquí como hashes. (hash de contraseña NT).
+    Este archivo contiene información sobre las cuentas de usuario locales, así como todas las cuentas locales integradas que se encuentran en un sistema operativo Windows (XP, Vista, Win7, 8.1, 10 y 11). Las contraseñas se almacenan aquí como hashes. (hash de contraseña NT).
 
     Protección:
 
@@ -41,9 +41,9 @@ El sistema operativo Windows tiene muchos lugares diferentes donde almacena o *c
   
     ^^Las credenciales de dominio se almacenan en caché en el registro para permitir que los usuarios inicien sesión en su sistema cuando no está conectado al dominio.^^
     
-    El sistema de Windows almacena en caché los últimos 10 hashes de inicio de sesión y algunos almacenan hasta 25 de forma predeterminada. Este número es configurable en el registro.
+   De forma predeterminada, Windows puede almacenar en caché información de autenticación de los últimos diez usuarios de dominio que han iniciado sesión. Esta cantidad puede modificarse mediante las políticas de seguridad del sistema. Las credenciales almacenadas utilizan un formato específico y no equivalen directamente a los hashes NT originales.
 
-    Como ya se ha dicho, esto permite que si se pierda la conectividad con el Domain Controller de Active Directory, por la razón que sea, podamos al menos acceder a nuestro sistema.
+    Como ya se ha dicho, esto permite que si se pierde la conectividad con el Domain Controller de Active Directory, por la razón que sea, podamos seguir accediendo a nuestro sistema.
 
     Las credenciales en caché están físicamente guardadas en el archivo `%SystemRoot%\System32\config\SECURITY`.
     
@@ -61,28 +61,19 @@ El sistema operativo Windows tiene muchos lugares diferentes donde almacena o *c
 
 + **Proceso de servicio del subsistema de la autoridad de seguridad local (LSASS)**
   
-    Al iniciar sesión en una máquina con Windows, ya sea localmente o en un dominio, las credenciales se almacenan en el proceso LSASS en la memoria (lsass.exe) y reside en la memoria RAM del sistema operativo mientras el proceso está en ejecución. Las credenciales no se escriben directamente en disco en esta etapa.
+    Al iniciar sesión en una máquina con Windows, ya sea localmente o en un dominio, las credenciales pueden almacenarse en la memoria del proceso LSASS (lsass.exe), que permanece en ejecución en la memoria RAM del sistema operativo. Las credenciales no se escriben directamente en disco en esta etapa.
     
     ^^Esto se usa principalmente para permitir que el usuario acceda a otros recursos en la red a los que está autorizado a acceder sin tener que volver a autenticarse.^^ 
     
-    Los formatos almacenados pueden ser texto sin formato (cifrado reversible), hash NT y LM y tickets Kerberos.
-
-### Resumen de las diferencias:
-
-  + ***SAM***: Base de datos local que almacena las credenciales de los usuarios y sus contraseñas cifradas.
-  + ***Credenciales en caché***: Copia local de las credenciales de los usuarios que permite la autenticación sin conexión a un controlador de dominio.
-  + ***LSA***: Entidad que maneja la seguridad local y las políticas de autenticación de usuarios, interactuando con la SAM y el LSASS.
-  + ***LSASS***: Proceso encargado de la autenticación y autorización de los usuarios, creando tokens de acceso y aplicando políticas de seguridad.
-
-En definitiva, la SAM almacena las credenciales de usuario, la LSA gestiona la seguridad y las políticas locales, el LSASS maneja la autenticación de los usuarios y la generación de tokens de seguridad, y las credenciales en caché permiten a los usuarios autenticarse sin conexión al controlador de dominio.
+   Dependiendo de la versión y configuración de Windows, LSASS puede mantener en memoria distintos materiales de autenticación, como hashes NT, tickets Kerberos y otros secretos. Determinadas configuraciones heredadas pueden aumentar la exposición de contraseñas en texto claro.
 
 + **Credential Manager**
   
-    El administrador viene preinstalado ya en Windows 7 y superiores.
+    El Administrador de credenciales está preinstalado ya en Windows 7 y superiores.
     
     Básicamente es un almacén digital que permite a los usuarios almacenar las credenciales de usuario de forma *"segura"*. Todas las credenciales se almacenan en una carpeta específica en el sistema de Windows. 
 
-    Se almacenan passwords de inicio de sesión en Windows, así como credenciales web (credenciales del navegador, Skype, Office...).
+    Se almacenan contraseñas de inicio de sesión en Windows, así como credenciales web (credenciales del navegador, Skype, Office...).
 
     Las credenciales están cifradas usando DPAPI (Data Protection API) y asociadas al perfil del usuario.
 
@@ -97,13 +88,24 @@ En definitiva, la SAM almacena las credenciales de usuario, la LSA gestiona la s
     
     Este archivo está ubicado en el directorio: `C:\Windows\NTDS\NTDS.dit`
 
-    Es más complejo que el SAM, ya que soporta una infraestructura completa de dominio.
+    Su estructura es más compleja que la de SAM, ya que soporta una infraestructura completa de dominio.
 
     Seguridad:
 
       + Los datos están cifrados usando claves maestras almacenadas en el subsistema LSA.
 
       + Requiere privilegios elevados para ser accedido.
+
+
+### Resumen de las diferencias:
+
+  + ***SAM***: Base de datos local de Windows que almacena información sobre las cuentas de usuario locales, incluidos los hashes de sus contraseñas.
+  + ***Credenciales en caché***: Copia local de las credenciales de los usuarios que permite la autenticación sin conexión a un controlador de dominio.
+  + ***LSA***: Entidad que maneja la seguridad local y las políticas de autenticación de usuarios, interactuando con la SAM y el LSASS.
+  + ***LSASS***: Proceso encargado de la autenticación y autorización de los usuarios, creando tokens de acceso y aplicando políticas de seguridad.
+
+En definitiva, la SAM almacena las credenciales de usuario, la LSA gestiona la seguridad y las políticas locales, el LSASS maneja la autenticación de los usuarios y la generación de tokens de seguridad, y las credenciales en caché permiten a los usuarios autenticarse sin conexión al controlador de dominio.
+
 
 
 
@@ -113,7 +115,7 @@ En definitiva, la SAM almacena las credenciales de usuario, la LSA gestiona la s
 
 El hash **LAN Manager** fue uno de los primeros algoritmos de hash de contraseñas que usaron los sistemas operativos Windows y la única versión compatible, hasta la llegada de NTLM, que se usaba en Windows 2000, XP, Vista y 7. Los sistemas operativos más nuevos aún admiten el uso de hash LM con fines de compatibilidad con versiones anteriores. Sin embargo, está deshabilitado de forma predeterminada para Windows Vista y Windows 7.
 
-Si realizaramos un volcado de la base de datos SAM/NTDS, se muestran junto con NTHash, antes de los dos puntos.
+Si realizáramos un volcado de la base de datos SAM/NTDS, se muestran junto con NTHash, antes de los dos puntos.
 
 ^^Ejemplo^^
 
@@ -129,25 +131,25 @@ Si realizaramos un volcado de la base de datos SAM/NTDS, se muestran junto con N
 
 + Primer campo: el nombre de usuario
   
-+ Segundo campo: el SID (Security IDentifier) ​​para ese nombre de usuario
++ Segundo campo: el SID (Security Identifier), que constituye la parte final del SID del usuario.
   
 + Tercer campo: el hash LM
   
 + Cuarto campo: el hash NTLM
 
-#### Mecánica hash LM
+#### Funcionamiento del hash LM
 
-+ Cuando un usuario crea una nueva contraseña, esta contraseña se convierte a mayúsculas
++ Cuando un usuario crea una nueva contraseña, esta se convierte a mayúsculas y se codifica utilizando la página de códigos correspondiente.
 
-+ Luego se rellena a 14 caracteres, utilizando 0s 
++ Luego se rellena con bytes nulos hasta alcanzar los 14 bytes.
 
-+ Más tarde, la contraseña se divide en dos fragmentos de 7 bytes.
++ Más tarde, la contraseña se divide en bloques independientes de siete bytes.
 
 + Los dos fragmentos se utilizarán como clave en un cifrado de Estándar de cifrado de datos (DES) para cifrar un valor fijo
 
 + Los valores de las dos operaciones DES se concatenan y el resultado se almacena como el hash LM
 
-#### Debilidades de hash de LM
+#### Debilidades del hash LM
 
 + La longitud de la contraseña está limitada a 14 caracteres, dividida en dos partes independientes de 7 bytes
 
@@ -155,7 +157,7 @@ Si realizaramos un volcado de la base de datos SAM/NTDS, se muestran junto con N
 
 ### NTHash (a.k.a NTLM)
 
-Esta es la forma en que se almacenan las contraseñas en los sistemas Windows modernos ya que fue creado para ser el sucesor de LM y estos hashes se pueden obtener volcando la base de datos SAM o usando la famosa herramienta [Mimikatz](https://github.com/gentilkiwi/mimikatz). También se almacenan en controladores de dominio en el archivo NTDS.
+El hash NT es el mecanismo utilizado para representar las contraseñas en los sistemas Windows modernos. Fue desarrollado como sucesor del hash LM y estos hashes se pueden obtener volcando la base de datos SAM o usando la herramienta [Mimikatz](https://github.com/gentilkiwi/mimikatz). También se almacenan en controladores de dominio en el archivo NTDS.
 
 Este tipo de hashes se pueden emplear para llevar a cabo la técnica conocida como [Pass-the-Hash](https://en.wikipedia.org/wiki/Pass_the_hash)
 
@@ -163,7 +165,7 @@ Por lo general, se suele denominar a esto el hash NTLM (o simplemente NTLM), lo 
 
 #### Mecánica NTLM
 
-+ Toma la contraseña, la codifica usando el algoritmo MD4
++ El hash NT se obtiene aplicando la función hash MD4 a la contraseña codificada en UTF-16LE.
   
 + No rompe la contraseña en trozos
 
@@ -192,7 +194,7 @@ NTLM utiliza un procedimiento de desafío/respuesta para autenticar a los partic
 
 ### NTLMv2 (a.k.a Net-NTLMv2)
 
-Esta es la versión nueva y mejorada del protocolo NTLM, lo que lo hace un poco más difícil de descifrar. El concepto es el mismo que NTLMv1, sólo cambia el algoritmo utilizado para cifrar y las respuestas enviadas al servidor. 
+Esta es una versión mejorada del protocolo NTLM, que incorpora mecanismos de autenticación más robustos que los de NTLMv1. El concepto es el mismo que NTLMv1, solo cambia el algoritmo utilizado para cifrar y las respuestas enviadas al servidor. 
 
 NTLMv2 necesita además que la posible diferencia horaria entre clientes y servidores no supere los 30 minutos.
 
@@ -213,19 +215,19 @@ Para la comodidad del usuario, los sistemas operativos y los navegadores tienen 
 
 ### ¿De dónde se puede realizar un dumping de credenciales?
 
-Un atacante puede obtener credenciales de diferentes áreas de un sistema. Con acceso a una computadora terminal regular, un atacante puede buscar credenciales en las siguientes ubicaciones.
+Un atacante puede obtener credenciales de diferentes áreas de un sistema. Con acceso a un equipo de usuario convencional, un atacante puede buscar credenciales en las siguientes ubicaciones.
 
 * **WDigest**
 
 Este es un protocolo heredado utilizado para autenticar usuarios en Windows. 
 
-Cuando está habilitado, permite la transmisión de credenciales en texto plano durante ciertos procesos de autenticación. Su lugar en el ecosistema de seguridad de Windows se relaciona con el manejo de contraseñas en memoria y su interacción con otros componentes de seguridad como LSASS, pero su uso ha sido desalentado debido a sus implicaciones de seguridad.
+WDigest es un mecanismo de autenticación heredado de Windows. En determinadas configuraciones, puede provocar que las contraseñas de los usuarios permanezcan disponibles en texto claro en la memoria del proceso LSASS, lo que incrementa el riesgo de extracción de credenciales. Su lugar en el ecosistema de seguridad de Windows se relaciona con el manejo de contraseñas en memoria y su interacción con otros componentes de seguridad como LSASS, pero su uso ha sido desalentado debido a sus implicaciones de seguridad.
 
 Si bien el servicio está deshabilitado de forma predeterminada hoy en día, todavía existe en las últimas versiones de Windows y los atacantes a menudo lo habilitan para robar credenciales.
 
 * **Administrador de cuentas de seguridad (SAM)**
 
-Ya hemos hablado largo y tendido anteriormente de este archivo. Si los atacantes roban este fichero, potencialmente se puede descifrar y se pueden extraer los nombres de usuario y las contraseñas almacenados en él.
+Ya hemos hablado largo y tendido anteriormente de este archivo. Si los atacantes consiguen acceder a este archivo, pueden extraer los nombres de usuario y los hashes de las contraseñas almacenados en él.
 
 * **LSA secrets**
 
@@ -233,7 +235,7 @@ La Autoridad de Seguridad Local (LSA) administra la autenticación y el inicio d
 
 * **Kerberos**
 
-El protocolo Kerberos fue diseñado específicamente para una autenticación sólida y segura. Lo hace a través de un sistema de ticketing, otorgando diversos permisos a usuarios y servicios. Los ataques contra Kerberos generalmente implican falsificar o inyectar tickets de Kerberos robados para obtener acceso.
+El protocolo Kerberos fue diseñado específicamente para una autenticación sólida y segura. Lo hace a través de un sistema de tickets o vales de autenticación, otorgando diversos permisos a usuarios y servicios. Los ataques contra Kerberos generalmente implican falsificar o inyectar tickets de Kerberos robados para obtener acceso.
 
 Si un atacante logra ingresar a un controlador de dominio, el servidor de red responsable de administrar la autenticación en el dominio, existen áreas adicionales donde se almacenan las credenciales.
 
@@ -243,7 +245,7 @@ Aquí es donde Active Directory almacena información sobre los miembros de un d
 
 * **DCSync**
 
-En lugar de una ubicación, DCSync es una técnica en la que un atacante aprovecha la forma en que los controladores de dominio manejan las llamadas API disponibles. En resumen, el atacante imita el comportamiento de otro controlador de dominio a través de llamadas a la API y consigue que el controlador envíe hashes de credenciales que se pueden usar en otros ataques.
+En lugar de una ubicación, DCSync es una técnica en la que un atacante aprovecha la forma en que los controladores de dominio manejan las llamadas API disponibles. En resumen, el atacante simula el comportamiento de otro controlador de dominio a través de llamadas a la API y consigue que el controlador envíe hashes de credenciales que se pueden usar en otros ataques.
 
 * **Archivos de preferencias de directivas de grupo**
 
@@ -262,7 +264,7 @@ Esta herramienta de Windows permite a los administradores implementar directivas
 
 ### Mimikatz
 
-Una de las herramientas más utilizadas para realizar el dumping de credenciales es Mimikatz. Esta herramienta fue creada por Benjamin Delphy en 2007 para demostrar un fallo de seguridad en Windows. Su código tuvo éxito y convenció a Microsoft para que acabara corrigiendo el fallo, y Mimikatz siguió utilizándose para realizar pruebas de penetración y seguridad.
+Una de las herramientas más utilizadas para realizar el dumping de credenciales es Mimikatz. Esta herramienta fue creada por Benjamin Delphy en 2007 para demostrar un fallo de seguridad en Windows. La herramienta permitió demostrar determinadas debilidades de seguridad en Windows y continuó utilizándose en pruebas de penetración y auditorías de seguridad.
 
  Desafortunadamente, también se ha convertido en una herramienta popular para los actores malintencionados.
 
@@ -289,4 +291,8 @@ Una de las herramientas más utilizadas para realizar el dumping de credenciales
 + No mezclar las cuentas de administrador de dominio con las de grupos de administradores locales
   
 + Habilitar Credential Guard en entornos modernos (Windows 10+).
+
++ Aplicar el principio de mínimo privilegio.
+
++ Evitar la reutilización de credenciales administrativas.
 
